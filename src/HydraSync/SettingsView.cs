@@ -48,7 +48,7 @@ namespace HydraSync
                 Foreground = Brushes.Gray,
                 FontSize = 12,
                 Text =
-                    "Leave the Hydra data folder empty to auto-detect %APPDATA%\\Hydra\\hydra-db or %APPDATA%\\hydralauncher\\hydra-db. " +
+                    "Leave the Hydra data folder empty to auto-detect %APPDATA%\\Hydra\\hydra-db (also older %APPDATA%\\hydralauncher and Hydra 5 %APPDATA%\\hydralauncher-native). " +
                     "Only games already in your Playnite library are matched - Hydra-only titles are never imported. " +
                     "By default playtime is never added on top: Hydra's total only replaces Playnite's value when it " +
                     "is higher. Pick the other playtime mode above to add Hydra's new time instead. " +
@@ -168,7 +168,7 @@ namespace HydraSync
             {
                 Width = 320,
                 VerticalAlignment = VerticalAlignment.Center,
-                ToolTip = "Path to Hydra's hydra-db folder (empty = auto-detect %APPDATA%\\Hydra or %APPDATA%\\hydralauncher)",
+                ToolTip = "Path to Hydra's hydra-db folder (empty = auto-detect %APPDATA%\\Hydra, %APPDATA%\\hydralauncher, or %APPDATA%\\hydralauncher-native)",
             };
             box.SetBinding(TextBox.TextProperty, new Binding(nameof(PluginSettings.HydraDataDir))
             {

@@ -62,7 +62,7 @@ Settings live under **Add-ons → Extensions settings → Generic → Hydra Sync
 | Steam Web API key | *(empty)* | Optional key from `steamcommunity.com/dev/apikey`. Gets full achievement data for newer games, where the public store API no longer returns it. |
 | Auto-sync | **off** | Sync automatically shortly after Playnite starts and then on the interval below. While off, syncing only happens when you ask for it. |
 | Sync interval (minutes) | 15 | How often automatic syncing runs (1–1440). Only used when auto-sync is on. |
-| Hydra data directory | *(empty)* | Leave empty unless Hydra Sync can't find Hydra's database. It detects `%APPDATA%\Hydra\hydra-db` and the older `%APPDATA%\hydralauncher\hydra-db` on its own, plus `-staging` variants and portable layouts. |
+| Hydra data directory | *(empty)* | Leave empty unless Hydra Sync can't find Hydra's database. It detects `%APPDATA%\Hydra\hydra-db`, the older `%APPDATA%\hydralauncher\hydra-db`, and the Hydra 5+ `%APPDATA%\hydralauncher-native\hydra-db` on its own, plus `-staging` variants and portable layouts. |
 | Check for Hydra Sync updates at startup | on | Look for a newer release shortly after Playnite starts and notify you. |
 | Push playtime to HowLongToBeat | **off** | After a sync raises a game's playtime, ask HowLongToBeat to submit the new total. Needs HowLongToBeat installed and signed in. Only games the sync actually raised are pushed (max 25 per sync). |
 

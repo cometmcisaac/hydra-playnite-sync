@@ -22,7 +22,7 @@ namespace HydraSync
     /// "Hydra Sync" - syncs playtime and achievements between Hydra Launcher and Playnite.
     ///
     /// Reads Hydra's local LevelDB (%APPDATA%\Hydra\hydra-db or older
-    /// %APPDATA%\hydralauncher\hydra-db) and cracker achievement files, applies playtime
+    /// %APPDATA%\hydralauncher\hydra-db / hydralauncher-native) and cracker achievement files, applies playtime
     /// deltas to matched Playnite games, and exports achievement unlocks into
     /// PlayniteAchievements' import queue.
     /// </summary>
@@ -804,10 +804,11 @@ namespace HydraSync
             var configured = Settings?.HydraDataDir?.Trim();
             if (string.IsNullOrEmpty(configured))
             {
-                // Electron userData folder name changed across Hydra builds: newer releases
-                // use %APPDATA%\Hydra, older ones use %APPDATA%\hydralauncher (from the
-                // package name). Probe both, plus the staging DB and a direct-DB layout
-                // (CURRENT file at the folder root).
+                // Hydra's data folder name changed across builds: newer releases
+                // use %APPDATA%\Hydra, older ones %APPDATA%\hydralauncher (Electron
+                // package name), and Hydra 5+ can use %APPDATA%\hydralauncher-native
+                // for a fresh native install. Probe all of them, plus the staging DB
+                // and a direct-DB layout (CURRENT file at the folder root).
                 var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
                 foreach (var dir in DefaultHydraDbCandidates(appData))
                 {
@@ -836,7 +837,8 @@ namespace HydraSync
 
         private static IEnumerable<string> DefaultHydraDbCandidates(string appData)
         {
-            foreach (var name in new[] { "Hydra", "hydralauncher" })
+            // "Hydra" = current, "hydralauncher" = older Electron, "hydralauncher-native" = Hydra 5+ fresh install.
+            foreach (var name in new[] { "Hydra", "hydralauncher", "hydralauncher-native" })
             {
                 yield return Path.Combine(appData, name, "hydra-db");
                 yield return Path.Combine(appData, name, "hydra-db-staging");
